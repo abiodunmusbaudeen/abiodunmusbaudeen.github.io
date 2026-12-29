@@ -20,6 +20,32 @@
 <meta name="twitter:description" content="Research by Abiodun M. Musbaudeen on technology adoption, firm productivity, market power, and econometric methods. Job market paper, publications, and ongoing work.">
 <meta name="twitter:image" content="https://abiodunmusbaudeen.com/assets/img/og-card.png">
 
+<script>
+(() => {
+  const key = 'abiodun-theme';
+  const root = document.documentElement;
+  function restoreTheme() {
+    try {
+      root.dataset.theme = localStorage.getItem(key) === 'dark' ? 'dark' : 'light';
+    } catch { /* Storage is optional. The button still works on this page. */ }
+  }
+  restoreTheme();
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) restoreTheme();
+  });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) restoreTheme();
+  });
+  document.addEventListener('DOMContentLoaded', () => {
+    const toggle = document.getElementById('theme-toggle');
+    toggle.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem(key, root.dataset.theme); } catch {}
+    });
+    toggle.hidden = false;
+  });
+})();
+</script>
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -37,6 +63,21 @@
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
+    <button id="theme-toggle" type="button" hidden>
+      <span class="to-dark">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/>
+        </svg>
+        Dark mode
+      </span>
+      <span class="to-light">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+        </svg>
+        Light mode
+      </span>
+    </button>
   </div>
 </header>
 
