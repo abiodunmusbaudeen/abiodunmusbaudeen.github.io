@@ -43,6 +43,97 @@
   "knowsAbout": ["Applied Microeconomics","Production Econometrics","Industrial Organization"]
 }
 </script>
+<style>
+.content > p { text-wrap: pretty; }
+.glo-affiliation { display: inline-block; }
+
+/* The five original links stay in one list, including in print and reduced-motion mode. */
+.news-ticker input, .news-ticker label { display: none; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports selector(:has(a:focus-visible)) {
+    .news-ticker {
+      --cycle: 115s;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto auto;
+      margin: 2.1rem 0 0;
+      border: 1px solid #d7e4ea;
+      border-radius: 4px;
+      background: #f4f8fa;
+      overflow: hidden;
+    }
+    .news-ticker h2 {
+      display: grid; place-items: center;
+      margin: 0; padding: 0 1.05rem; border: 0;
+      background: var(--accent-dk); color: white;
+      font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+    }
+    .news-ticker input {
+      display: block; position: absolute; width: 1px; height: 1px;
+      clip-path: inset(50%); overflow: hidden;
+    }
+    .news-ticker label {
+      display: flex; align-items: center; justify-content: center;
+      grid-row: 1; min-height: 3.1rem; min-width: 2.8rem;
+      color: var(--accent-dk); cursor: pointer; border-left: 1px solid #d7e4ea;
+      font-size: 0.84rem; font-weight: 600; user-select: none;
+    }
+    .news-ticker label:hover { background: #e4eff4; }
+    .news-ticker input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: -3px; }
+    .news-pause { grid-column: 3; }
+    .news-all { grid-column: 4; padding-inline: 0.9rem; }
+    .news-pause svg { width: 1rem; height: 1rem; fill: currentColor; }
+    .news-ticker input:not(:checked) + label .on,
+    .news-ticker input:checked + label .off { display: none; }
+    .news-window {
+      grid-area: 1 / 2; align-self: center; overflow: clip;
+      mask-image: linear-gradient(to right, transparent, black 12px, black calc(100% - 12px), transparent);
+    }
+    #news-items {
+      display: flex; list-style: none; width: max-content; padding: 0; margin: 0;
+      font-size: 0.94rem; white-space: nowrap;
+      animation: news-scroll var(--cycle) linear infinite;
+    }
+    #news-items li { margin: 0; padding-inline: 1rem; }
+    #news-items li::after {
+      content: ""; display: inline-block; width: 5px; height: 5px;
+      background: var(--accent); border-radius: 50%; margin-left: 2rem; vertical-align: middle;
+    }
+    /* Move the first two headlines behind the fifth once they are offscreen. */
+    #news-items li:nth-child(-n+2) { position: relative; animation: news-loop var(--cycle) step-end infinite; }
+    @keyframes news-scroll { to { transform: translateX(-100%); } }
+    @keyframes news-loop { 0% { left: 0; } 50%, 100% { left: 100%; } }
+    #news-paused:checked ~ .news-window #news-items,
+    #news-paused:checked ~ .news-window #news-items li,
+    .news-window:active #news-items, .news-window:active #news-items li { animation-play-state: paused; }
+    @media (hover: hover) {
+      .news-window:hover #news-items, .news-window:hover #news-items li { animation-play-state: paused; }
+    }
+
+    /* Keyboard navigation and Show all reveal every link without motion. */
+    .news-ticker:has(#news-expanded:checked, a:focus-visible) .news-window {
+      grid-area: 2 / 1 / 3 / -1; overflow: visible; border-top: 1px solid #d7e4ea;
+      background: white; mask-image: none; padding: 0;
+    }
+    .news-ticker:has(#news-expanded:checked, a:focus-visible) #news-items {
+      display: block; width: auto; white-space: normal; padding: 0.8rem 1rem 0.8rem 2.2rem;
+      list-style: disc; animation: none;
+    }
+    .news-ticker:has(#news-expanded:checked, a:focus-visible) #news-items li {
+      padding: 0.25rem 0; animation: none;
+    }
+    .news-ticker:has(#news-expanded:checked, a:focus-visible) #news-items li::after,
+    .news-ticker:has(#news-expanded:checked) :is(#news-paused, .news-pause) { display: none; }
+    @media (max-width: 600px) {
+      .news-ticker { --cycle: 130s; }
+      .news-ticker label { min-height: 2.75rem; }
+      .news-window {
+        grid-area: 2 / 1 / 3 / -1; padding-block: 0.7rem;
+        border-top: 1px solid #d7e4ea; background: white;
+      }
+    }
+  }
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -110,9 +201,23 @@
     <h1>About Me</h1>
 
     <p>
-      I am a Ph.D. candidate in Economics at <a href="https://www.binghamton.edu/">Binghamton University</a>.
+      I am a Ph.D. candidate in Economics at <a href="https://www.binghamton.edu/">Binghamton University</a>
+      and a Research Affiliate of the <a class="glo-affiliation" href="https://glabor.org/user/amusbau1/">Global Labor Organization (GLO)</a>.
       I am on the <strong>2026&ndash;2027 job market</strong> and expect to graduate in May 2027.
-      My research examines technology adoption, productivity, and market power.
+    </p>
+    <p>
+      My research lies at the intersection of applied microeconomics, industrial organization, and econometrics.
+      I study how firms adopt new technologies, how these technologies affect productivity and market power,
+      and how their benefits vary across firms.
+    </p>
+    <p>
+      My <a href="research.html#jmp">job market paper</a> examines how digitalization affects labor efficiency,
+      overall input efficiency, and markups using firm-level data from Spanish manufacturing. My broader research
+      develops and applies econometric and machine learning methods to understand heterogeneous treatment effects
+      and the mechanisms through which economic interventions affect outcomes.
+    </p>
+    <p>
+      Before pursuing my Ph.D., I worked in data science and analytics across banking, e-commerce, and advertising.
     </p>
     <p>No H-1B sponsorship required.</p>
     <p class="doc-links">
@@ -125,40 +230,51 @@
     <h2>Research Interests</h2>
     <p>Applied Microeconomics; Production Econometrics; Industrial Organization</p>
 
-    <h2 id="news">News</h2>
-    <ul class="bullets">
-      <li>
-        <strong>Job market paper:</strong>
-        <a href="research.html#jmp">Digitalization, Factor-Biased Productivity, and Market Power</a>.
-      </li>
-      <li>
-        <strong>Publication:</strong>
-        <a href="research.html#heterogeneity">Causal Forests versus Penalized Splines for Heterogeneous Treatment Effects</a>,
-        <em>Economics Letters</em> (2026).
-      </li>
-      <li>
-        <strong>Publication:</strong>
-        <a href="research.html#banking">The Scale-Technology Paradox: Technological Progress and Productivity Decline in Nigerian Banking</a>,
-        <em>Economic Modelling</em> (2026), 107859.
-      </li>
-      <li>
-        <strong>Working paper:</strong>
-        <a href="research.html#mediation">Mediation Analysis in Production Functions with Unobserved Productivity</a>.
-        Under review.
-      </li>
-      <li>
-        <strong>2025 &mdash; Award:</strong> Best Third-Year Paper Award from the
-        Department of Economics, Binghamton University, for
-        <a href="research.html#banking">The Scale-Technology Paradox: Technological Progress and Productivity Decline in Nigerian Banking</a>,
-        published in <em>Economic Modelling</em>.
-      </li>
-    </ul>
+    <section class="news-ticker" aria-labelledby="news">
+      <h2 id="news">News</h2>
+      <input type="checkbox" id="news-paused" aria-label="Pause scrolling news" aria-controls="news-items">
+      <label class="news-pause" for="news-paused">
+        <svg class="off" viewBox="0 0 16 16" aria-hidden="true"><title>Pause</title><path d="M3 2h3.5v12H3zm6.5 0H13v12H9.5z"/></svg>
+        <svg class="on" viewBox="0 0 16 16" aria-hidden="true"><title>Resume</title><path d="M4 1.5l10 6.5-10 6.5z"/></svg>
+      </label>
+      <input type="checkbox" id="news-expanded" aria-label="Show all news" aria-controls="news-items">
+      <label class="news-all" for="news-expanded"><span class="off">Show all</span><span class="on">Show ticker</span></label>
+      <div class="news-window">
+        <ul id="news-items" class="bullets">
+          <li>
+            <strong>Job market paper:</strong>
+            <a href="research.html#jmp">Digitalization, Factor-Biased Productivity, and Market Power</a>.
+          </li>
+          <li>
+            <strong>Publication:</strong>
+            <a href="research.html#heterogeneity">Causal Forests versus Penalized Splines for Heterogeneous Treatment Effects</a>,
+            <em>Economics Letters</em> (2026).
+          </li>
+          <li>
+            <strong>Publication:</strong>
+            <a href="research.html#banking">The Scale-Technology Paradox: Technological Progress and Productivity Decline in Nigerian Banking</a>,
+            <em>Economic Modelling</em> (2026), 107859.
+          </li>
+          <li>
+            <strong>Working paper:</strong>
+            <a href="research.html#mediation">Mediation Analysis in Production Functions with Unobserved Productivity</a>.
+            Under review.
+          </li>
+          <li>
+            <strong>2025 &mdash; Award:</strong> Best Third-Year Paper Award from the
+            Department of Economics, Binghamton University, for
+            <a href="research.html#banking">The Scale-Technology Paradox: Technological Progress and Productivity Decline in Nigerian Banking</a>,
+            published in <em>Economic Modelling</em>.
+          </li>
+        </ul>
+      </div>
+    </section>
   </main>
 </div>
 
 <footer class="site-footer">
   <div class="inner">
-    <p>&copy; 2026 Abiodun M. Musbaudeen. Last updated October 2026.</p>
+    <p>&copy; 2026 Abiodun M. Musbaudeen. Last updated December 2026.</p>
     <div class="links">
       <a href="index.html">About</a>
       <a href="research.html">Research</a>
