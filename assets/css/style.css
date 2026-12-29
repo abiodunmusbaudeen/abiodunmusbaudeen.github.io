@@ -1,6 +1,6 @@
 /* ==========================================================================
    Abiodun M. Musbaudeen — academic site
-   Light by default, with opt-in dark mode.
+   Dark by default, with an optional light mode.
    ========================================================================== */
 
 :root {
@@ -21,7 +21,7 @@
           "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
-/* White is the default, including in print. Only an explicit choice enables dark mode. */
+/* Use the dark palette on screen unless the visitor chooses light. Print stays white. */
 @media screen {
   :root[data-theme="dark"] {
     color-scheme: dark;
